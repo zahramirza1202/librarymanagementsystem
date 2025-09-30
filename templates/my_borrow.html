@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-4">
+    <h2>📦 My Borrowed Books</h2>
+    
+    {% if borrows %}
+    <table class="table table-striped mt-3">
+        <thead>
+            <tr>
+                <th>Borrow ID</th>
+                <th>Book ID</th>
+                <th>Borrow Date</th>
+                <th>Return Date</th>
+                <th>Action</th> 
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in borrows %}
+            <tr>
+                <td>{{ b.id }}</td>
+                <td>{{ b.book_id }}</td>
+                <td>{{ b.borrow_date.strftime('%Y-%m-%d') }}</td>
+                <td>{{ b.return_date.strftime('%Y-%m-%d') if b.return_date else "Not returned" }}</td>
+                <td>
+                    {% if not b.return_date %}
+                        <button class="returnBtn btn btn-warning btn-sm" data-borrow-id="{{ b.id }}">
+                            Return
+                        </button>
+                    {% else %}
+                        <span class="text-success">Returned</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    {% else %}
+        <p>You haven’t borrowed any books yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

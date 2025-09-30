@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Login Successful{% endblock %}
+
+{% block content %}
+<div class="text-center">
+  <h2>✅ Welcome back, {{ user_name }}!</h2>
+  <p>You are now logged in.</p>
+  <a id="toBooksLink" href="{{ url_for('books_page') }}" class="btn btn-primary mt-3" style="display:none;">
+    📚 Go to Books
+  </a>
+</div>
+
+<script>
+  (function () {
+    const token = "{{ token|default('') }}";
+
+    if (token) {
+      try {
+        // Save token
+        localStorage.setItem("access_token", token);
+        console.log("JWT saved to localStorage:", token);
+
+        // Decode payload
+        const payload = JSON.parse(atob(token.split('.')[1]));
+
+        // Redirect based on role
+        if (payload && payload.is_admin) {
+          window.location.href = "/admin";
+        } else {
+          window.location.href = "/books";
+        }
+      } catch (err) {
+        console.error("Token error:", err);
+        window.location.href = "/books";
+      }
+    } else {
+      // No token, show manual button
+      document.getElementById("toBooksLink").style.display = 'inline-block';
+    }
+  })();
+</script>
+{% endblock %}

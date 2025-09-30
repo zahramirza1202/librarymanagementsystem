@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+  <h1>📖 Welcome to the Library Management System</h1>
+  <p class="lead">Search, borrow, and manage books with ease.</p>
+
+  {% if not session.get('user_id') %}
+    <a href="{{ url_for('login_page') }}" class="btn btn-primary btn-lg mt-3">🚀 Login</a>
+    <a href="{{ url_for('register_page') }}" class="btn btn-outline-secondary btn-lg mt-3">📝 Register</a>
+  {% else %}
+    <a href="{{ url_for('books_page') }}" class="btn btn-success btn-lg mt-3">📚 Browse Books</a>
+    <a href="{{ url_for('my_borrow_page') }}" class="btn btn-warning btn-lg mt-3">📦 My Borrowed Books</a>
+    {% if session.get('is_admin') %}
+      <a href="{{ url_for('admin_page') }}" class="btn btn-danger btn-lg mt-3">🛠 Admin Dashboard</a>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-4">
+  <h2>{{ book.title }}</h2>
+  <p><strong>Author:</strong> {{ book.author }}</p>
+  <p><strong>Available copies:</strong> {{ book.available_copies }}</p>
+
+  {% if book.available_copies > 0 %}
+    <form method="POST" action="{{ url_for('borrow_book_page', book_id=book.id) }}">
+      <button type="submit" class="btn btn-primary">Borrow</button>
+    </form>
+  {% else %}
+    <div class="alert alert-warning">Currently not available</div>
+  {% endif %}
+
+  <a href="{{ url_for('books_page') }}" class="btn btn-link mt-3">Back to catalog</a>
+
+</div>
+{% endblock %}

@@ -1,0 +1,5 @@
+body { background: linear-gradient(120deg,#f7fff7,#f0fff4); font-family: "Segoe UI", Arial, sans-serif; }
+.navbar-brand { color: #0f9d58 !important; }
+.card { border-radius: 12px; }
+h1, h2 { color: #0f9d58; }
+.btn-pink { background: #d63384; color: white; }
